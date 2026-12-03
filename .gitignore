@@ -1,0 +1,42 @@
+# Dependencias y cachés
+node_modules/
+.npm/
+.cache/
+
+# Netlify CLI (enlace local del sitio, builds de prueba)
+.netlify/
+
+# Variables de entorno y secretos: se configuran en Netlify, nunca en el repositorio
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*service-account*.json
+*serviceAccount*.json
+
+# Restos de Firebase Hosting (el sitio ahora se publica en Netlify)
+.firebase/
+firebase-debug.log
+
+# Registros y temporales
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+*~
+
+# Editor y sistema operativo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Las versiones publicadas (public/releases/: stable.json, history.json y los .apk)
+# SÍ se versionan: Netlify publica lo que hay en el repositorio y la app
+# descarga sus actualizaciones desde ahí.

@@ -1,0 +1,16 @@
+{
+  "name": "samimine-download-site",
+  "private": true,
+  "type": "module",
+  "description": "Sitio de descargas y solicitud de credenciales de SamiMine (AJ S.A.C.).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "release:publish": "node scripts/publish-release.mjs",
+    "deploy": "npx --yes netlify-cli deploy --prod",
+    "deploy:preview": "npx --yes netlify-cli deploy"
+  }
+}

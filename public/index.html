@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Descargar SamiMine para Android | AJ S.A.C.</title>
+  <meta name="description" content="Descarga la última versión estable de SamiMine para Android y solicita tus credenciales de acceso. Evaluación de fatiga antes del turno para el personal de AJ S.A.C.">
+  <meta name="theme-color" content="#020618">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/logo-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/logo-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <header class="hero" id="descarga">
+    <svg class="pit" viewBox="0 0 800 640" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke-linejoin="round">
+        <path d="M400 150c150 0 290 58 300 160s-120 190-300 194S96 444 100 330 250 150 400 150Z"/>
+        <path d="M402 196c120 0 236 46 244 128s-98 150-244 152-246-56-244-146 124-134 244-134Z"/>
+        <path d="M404 240c96 0 184 36 190 98s-76 114-190 116-192-42-190-110 98-104 190-104Z"/>
+        <path d="M406 282c72 0 134 26 138 72s-56 82-138 84-140-30-138-80 74-76 138-76Z"/>
+        <path d="M408 322c48 0 86 18 88 48s-36 52-88 52-90-18-88-50 46-50 88-50Z"/>
+        <path d="M410 356c24 0 42 8 42 24s-18 26-42 26-44-10-42-26 20-24 42-24Z"/>
+        <path class="ramp" d="M700 310c-20 70-90 118-150 146M452 380c40-4 82-30 92-26"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <a class="brand" href="/" aria-label="SamiMine, inicio">
+        <img src="/assets/mark-128.png" width="44" height="44" alt="">
+        <span>SamiMine</span>
+      </a>
+      <div class="hero-copy">
+        <h1>Tu evaluación preturno, en tu teléfono.</h1>
+        <p class="lead">SamiMine mide tu nivel de alerta antes de entrar a la operación y te avisa cuando conviene descansar. Disponible para el personal de AJ S.A.C. con Android 8.0 o superior.</p>
+        <div class="download" data-state="loading">
+          <a class="button primary" id="download-link" href="#instalar" aria-describedby="release-meta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            <span id="download-label">Buscando la última versión…</span>
+          </a>
+          <p class="release-meta" id="release-meta" aria-live="polite"></p>
+        </div>
+        <p class="hero-secondary">¿Todavía no tienes usuario? <a href="#solicitar-acceso">Solicita tus credenciales</a>.</p>
+      </div>
+    </div>
+    <div class="stripe" aria-hidden="true"></div>
+  </header>
+
+  <main id="contenido">
+    <section class="install" id="instalar" aria-labelledby="instalar-titulo">
+      <h2 id="instalar-titulo">Instalar en Android</h2>
+      <ol class="steps">
+        <li>
+          <h3>Descarga el archivo</h3>
+          <p>Abre esta página en tu teléfono y toca <strong>Descargar SamiMine</strong>. Si Chrome advierte sobre el archivo, elige <em>Descargar de todas formas</em>.</p>
+        </li>
+        <li>
+          <h3>Permite la instalación</h3>
+          <p>Abre el archivo descargado. Android te pedirá permitir instalaciones desde Chrome o desde Archivos: actívalo solo para esta instalación.</p>
+        </li>
+        <li>
+          <h3>Ingresa con tus credenciales</h3>
+          <p>Usa el correo y la contraseña que te entregó Administración. Las siguientes versiones se instalan desde la misma app: te avisará cuando haya una nueva.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="request" id="solicitar-acceso" aria-labelledby="solicitar-titulo">
+      <div class="request-intro">
+        <h2 id="solicitar-titulo">Solicitar credenciales</h2>
+        <p>Administración revisa cada pedido y crea tu cuenta con el perfil que corresponde. Te entregará el usuario y la contraseña inicial por un canal interno de la empresa: nunca por correo desde esta página.</p>
+        <p>Usa este mismo formulario si olvidaste tu contraseña o tu cuenta quedó bloqueada.</p>
+        <p class="aside">Para urgencias en turno, acude a tu supervisor o al área de Bienestar.</p>
+      </div>
+
+      <form class="request-form" id="request-form" novalidate>
+        <fieldset class="reason">
+          <legend>¿Qué necesitas?</legend>
+          <label><input type="radio" name="reason" value="NEW_ACCOUNT" checked> Una cuenta nueva</label>
+          <label><input type="radio" name="reason" value="FORGOT_PASSWORD"> Olvidé mi contraseña</label>
+          <label><input type="radio" name="reason" value="ACCOUNT_LOCKED"> Mi cuenta está bloqueada</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="name">Nombres y apellidos</label>
+          <input id="name" name="name" type="text" autocomplete="name" required minlength="3" maxlength="100" enterkeyhint="next">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="254" enterkeyhint="next">
+          <p class="hint" id="email-hint">Será tu usuario para ingresar a SamiMine.</p>
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="documentId">DNI o carné de extranjería <span class="optional">(opcional)</span></label>
+            <input id="documentId" name="documentId" type="text" inputmode="numeric" autocomplete="off" maxlength="20" pattern="[A-Za-z0-9-]*" enterkeyhint="next">
+            <p class="error" id="documentId-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="role">Perfil</label>
+            <select id="role" name="role">
+              <option value="WORKER">Trabajador u operador</option>
+              <option value="WELLBEING">Bienestar o salud ocupacional</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="area">Área o unidad <span class="optional">(opcional)</span></label>
+            <input id="area" name="area" type="text" maxlength="100" placeholder="Mina subterránea, Planta…" enterkeyhint="next">
+          </div>
+          <div class="field">
+            <label for="position">Cargo <span class="optional">(opcional)</span></label>
+            <input id="position" name="position" type="text" maxlength="100" placeholder="Operador de scoop…" enterkeyhint="next">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Comentario para Administración <span class="optional">(opcional)</span></label>
+          <textarea id="message" name="message" rows="3" maxlength="500" enterkeyhint="done"></textarea>
+        </div>
+        <div class="field trap" aria-hidden="true">
+          <label for="website">No completes este campo</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="consent" id="consent" required>
+          <span>Autorizo a AJ S.A.C. a usar estos datos solo para gestionar mi acceso a SamiMine, según la Ley N.° 29733 de Protección de Datos Personales.</span>
+        </label>
+        <p class="error" id="consent-error" hidden></p>
+
+        <button class="button primary" type="submit" id="submit">Enviar solicitud</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </section>
+
+    <section class="notes" id="novedades" aria-labelledby="novedades-titulo" hidden>
+      <h2 id="novedades-titulo">Novedades de la versión</h2>
+      <ul id="notes-list"></ul>
+      <details class="verify">
+        <summary>Verificar el archivo descargado</summary>
+        <p>Huella SHA-256 del APK publicado. Si no coincide con la de tu archivo, no lo instales y avisa a Administración.</p>
+        <code id="sha256"></code>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="/assets/mark-128.png" width="28" height="28" alt="">
+    <p>SamiMine es una herramienta de AJ S.A.C. para la prevención de fatiga. No reemplaza la evaluación médica.</p>
+    <p>© <span id="year">2026</span> AJ S.A.C.</p>
+  </footer>
+</body>
+</html>

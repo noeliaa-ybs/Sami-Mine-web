@@ -1,0 +1,62 @@
+# Sitio de descargas de SamiMine (AJ S.A.C.) en Netlify.
+# Sitio estático: no hay paso de compilación; el comando solo ejecuta las pruebas
+# para que un despliegue con scripts de publicación rotos no llegue a producción.
+
+[build]
+  publish = "public"
+  command = "npm test"
+  environment = { NODE_VERSION = "22" }
+
+# ---- API (servicio "samimine-api" en Render) ----
+# Las solicitudes de credenciales se reenvían a Render sin salir del dominio del sitio,
+# así la política de seguridad (connect-src 'self') no cambia y no hace falta CORS.
+# Netlify firma cada petición (cabecera x-nf-sign, JWS HS256) con la variable
+# ACCESS_PROXY_SECRET. Defínela en Netlify (alcance Runtime) y en Render con el MISMO valor.
+# Si tu servicio de Render tiene otra dirección, cámbiala en las dos reglas.
+[[redirects]]
+  from = "/api/solicitudes"
+  to = "https://samimine-api.onrender.com/api/solicitudes"
+  status = 200
+  force = true
+  signed = "ACCESS_PROXY_SECRET"
+
+# La página llama aquí al abrirse para despertar el servicio de Render (plan gratuito)
+# mientras la persona llena el formulario. Netlify corta los proxys a los 26 s.
+[[redirects]]
+  from = "/api/salud"
+  to = "https://samimine-api.onrender.com/healthz"
+  status = 200
+  force = true
+
+# ---- Cabeceras ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+# El manifiesto de versiones nunca se guarda en caché: la app y la web siempre ven la última.
+[[headers]]
+  for = "/releases/*.json"
+  [headers.values]
+    Cache-Control = "no-cache, max-age=0"
+
+# Cada APK tiene nombre único (versión y código), así que puede guardarse en caché para siempre.
+[[headers]]
+  for = "/releases/*.apk"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
