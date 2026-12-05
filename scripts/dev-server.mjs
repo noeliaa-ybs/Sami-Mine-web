@@ -1,11 +1,11 @@
 // Local preview of the download site without Netlify or Render. Serves public/ and answers
 // POST /api/solicitudes with the same validator and rate limits as the API service,
-// stored in memory. Needs ../app next to web/. Usage: npm run dev  (http://127.0.0.1:5050)
+// stored in memory. Needs ../backend next to web/. Usage: npm run dev  (http://127.0.0.1:5050)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, join, extname, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createAccessRequestHandler, RequestError } from '../../app/functions/access-requests.mjs';
+import { createAccessRequestHandler, RequestError } from '../../backend/functions/access-requests.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const port = Number(process.env.PORT ?? 5050);

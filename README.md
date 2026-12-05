@@ -56,7 +56,7 @@ npm run deploy
 
 ## Solicitudes de credenciales
 
-El formulario envía `POST /api/solicitudes`; Netlify lo reenvía firmado a la API de Render (`app/functions/server.mjs`, que usa `app/functions/access-requests.mjs`). La solicitud **no crea cuentas**: queda pendiente en `organizations/{org}/accessRequests` y un administrador la revisa en la app, en **Administración → Solicitudes**, donde puede crear la cuenta con los datos precargados, marcarla como atendida o rechazarla. Cada acción queda en la auditoría.
+El formulario envía `POST /api/solicitudes`; Netlify lo reenvía firmado a la API de Render (`backend/functions/server.mjs`, que usa `backend/functions/access-requests.mjs`). La solicitud **no crea cuentas**: queda pendiente en `organizations/{org}/accessRequests` y un administrador la revisa en la app, en **Administración → Solicitudes**, donde puede crear la cuenta con los datos precargados, marcarla como atendida o rechazarla. Cada acción queda en la auditoría.
 
 Protecciones: validación estricta, campo trampa para bots, consentimiento (Ley N.° 29733), límite por conexión (5 por hora), por correo (una solicitud abierta) y global (200 por hora). La IP solo se guarda como hash con sal. Firestore no permite leer ni escribir estas colecciones desde clientes.
 
@@ -78,20 +78,23 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 
 Sin repositorio, también puedes publicar desde tu PC con `npm run deploy` (te pide iniciar sesión en Netlify la primera vez).
 
-### API en Render (`app/`)
+### API en Render (`backend/`)
 
-`app/render.yaml` define el servicio web `samimine-api` (Node 22, carpeta `functions/`, comando `npm start`, salud en `/healthz`). Atiende `/management` (panel de Administración de la app), `/api/solicitudes` y evalúa las alertas preventivas.
+`backend/render.yaml` define el servicio web `samimine-api` (Node 22, carpeta `functions/`, comando `npm start`, salud en `/healthz`). Atiende `/management` (panel de Administración de la app), `/api/solicitudes` y evalúa las alertas preventivas.
 
-1. Sube `app/` a su propio repositorio y, en Render, **New → Blueprint** apuntando a él.
-2. Cuando Render lo pida, escribe `ACCESS_PROXY_SECRET` con **el mismo valor** que pusiste en Netlify. Sin él, la API acepta solicitudes que no vienen del sitio.
-3. En **Secret Files** agrega `firebase-service-account.json` con la clave de una cuenta de servicio del proyecto Firebase (Consola de Firebase → Configuración del proyecto → Cuentas de servicio → Generar nueva clave privada). Nunca la subas al repositorio.
-4. Desde `app/`, despliega reglas e índices de Firestore (la escucha de alertas usa un índice nuevo):
+1. Sube `backend/` a su propio repositorio y, en Render, **New → Blueprint** apuntando a él.
+2. Render pide dos valores, solo al crear el Blueprint (después se editan en **Environment**):
+   - `FIREBASE_SERVICE_ACCOUNT`: el contenido del JSON de una cuenta de servicio del proyecto Firebase (Consola de Firebase → Configuración del proyecto → Cuentas de servicio → Generar nueva clave privada). Puedes pegarlo tal cual o en base64. Si prefieres un archivo, déjala vacía y sube el Secret File `firebase-service-account.json`. Nunca subas la clave al repositorio.
+   - `ACCESS_PROXY_SECRET`: **el mismo valor** que pusiste en Netlify. Sin él, la API acepta solicitudes que no vienen del sitio.
+
+   El servicio no arranca si falta la clave, si no es válida o si es de otro proyecto que `FIREBASE_PROJECT_ID` (`samimine-dev`); el motivo aparece en los registros de Render.
+3. Desde `backend/`, instala las herramientas (`npm install`) y despliega reglas e índices de Firestore (la escucha de alertas usa un índice nuevo):
 
 ```powershell
 npm run deploy:rules
 ```
 
-5. Si la dirección final no es `https://samimine-api.onrender.com`, compila la app con `-PmanagementUrl=https://<servicio>.onrender.com/management`.
+4. Si la dirección final no es `https://samimine-api.onrender.com`, compila la app con `-PmanagementUrl=https://<servicio>.onrender.com/management`.
 
 El plan gratuito de Render se suspende tras 15 minutos sin uso y tarda cerca de un minuto en despertar. La página lo despierta al abrirse (`/api/salud`), pero Netlify corta los proxys a los 26 s: si alguien envía el formulario justo al abrir la página, verá «El servicio se está iniciando» y podrá reenviarlo. Para uso continuo, cambia `plan: free` por `starter` en `render.yaml`.
 
